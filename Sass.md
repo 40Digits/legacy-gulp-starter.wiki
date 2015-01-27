@@ -116,7 +116,7 @@ Our breakpoints are defined in a way that don't depend on devices specificity. I
 
 Please note that we utilize mobile-first in all of our development.
 
-```css
+```scss
 // Max Tablet Device Width
 $mq-tablet-landscape: em(1280px);
 
