@@ -59,7 +59,16 @@ $icon-test: -2px -2px 15px 15px;
   @include sprite($icon-name);
 }
 ```
-
+```scss
+.class:before {
+  content: '';
+  @extend .sprite;
+  @include sprite($icon-name);
+  @include mq(large) {
+    @include sprite($icon-other-name);
+  }
+}
+```
 Please note that you must follow the following when using sprites:
 * It must be a :pseudo element, either :before or :after will work.
 * You must `@extend` the `.sprite` class. Please note that you can't use `@extend` in a media query, and thus it must be declared before.
