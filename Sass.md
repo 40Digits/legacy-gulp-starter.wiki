@@ -1,1 +1,316 @@
-Documentation for Sass
+# Sass
+
+## Template Structure
+```
+sass/
+|
+|- settings/
+|   |– colors               # Color values used throughout the application
+|   |– options              # Font variables, Media Query definitions, and other fancy stuff
+|
+|– base/
+|   |– reset                # Reset styles
+|   |– print                # Print specific styles, although most will be inline with Sass
+|   |– typography           # Base styles for headings, paragraphs, lists, global styles, etc.
+|   |– forms                # Base styles for all form elements
+|   |– keyframes            # CSS keyframes for CSS animations
+|   |– cms-wordpress        # Styles used within the Wordpress Wysiwyg editor
+|
+|– helpers/
+|   |– media-queries        # Media query mixin
+|   |– js-breakpoints       # Syncs up our CSS Media Queries to work with [MQ Sync](https://github.com/40Digits/jquery-mq-sync)
+|   |– fonts                # Contains all your @imports, @font-face, and third-party fonts
+|   |– symbols              # Contains all your custom icon font variables and mixins.
+|   |– sprites              # Contains all your sprite variables and mixins.
+|   |– extends              # Contains all your %extends and %placeholders
+|   |– utilities            # Utilities to achieve faster & easier development
+|   |- mixins/
+|   |   |– all              # All your mixins files need to be imported here
+|   |   |– keyframes        # Cross-browser mixin to help out with animations
+|   |   |– placeholder      # Cross-browser mixin to help out with placeholders
+|   |   |– modernizr        # Mixin for modernizr feature testing
+|   |   |– z-index          # A tasty solution for managing all things z-index related
+|   |   |– responsive-grid  # Starter grid system to get you started
+|   |   |– rem              # Mixin for rem sizing.
+|
+|– layout/
+|   |– main                 # Styles that apply to the main container of application
+|   |– header               # Styles that apply to the header of application
+|   |– footer               # Styles that apply to the footer of application
+|   |– nav                  # Styles that apply to the navigation of application
+|   |– sidebar              # Styles that apply to the sidebars of application
+|
+|- vendor/
+|   |– all                  # Individual vendor css file need to me imported here
+|
+|– modules/
+|   |- all                  # Individual modules that are re-usable throughout your application need to be imported here
+|   |– browse-happy         # HTML5 BP "Browse Happy" message for outdated browsers
+|   |– wysiwyg              # Styles that apply to wysiwyg content specific areas
+|
+|– app/
+|   |- all                  # Styles that apply to templates of your application
+|
+`– style                    # primary Sass file
+```
+
+***
+
+##Recommended Usage
+
+####base/
+
+In [base/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/base) you'll find all of your base styles: resets, typography, print, forms, etc.
+
+####helpers/
+
+The [helpers/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/helpers) folder generally contains tools which help with formatting of your application. They either give you ways to sync with javascript, give you mixins, or utilities to [speed up dev process](https://github.com/40Digits/gulp-starter/blob/master/_src/sass/helpers/_utilities.scss). In most cases you won't be making many edits here, unless you are adding mixins and functions that are project specific. In that case, you would be making modifications and adding mixins to [/helpers/mixins/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/helpers/mixins). Please keep each mixin in its own file or group them accordingly.
+
+| File            | Usage                                                  |
+| :-------------- | :----------------------------------------------------- |
+| fonts           | When using third-party fonts, it's recommended that you utilize the font mixin. For services such as typekit, you do not need to add in a @font-face. Where as for services such as fonts.com, which have an odd font-weight association, it's recommended you utilize an @font-face for best results. See file for usage examples. |
+| js_breakpoints  | Syncs up our CSS Media Queries to work with [MQ Sync](https://github.com/40Digits/jquery-mq-sync) |
+| media_queries   | Should not be edited as it contains the mixin necessary to make all of the media queries work. |
+| extends         | Any and all %placeholders and %extends specific to your application should go in here. |
+| utilities       | Default helper functions to speed up your dev process. |
+| /mixins/        | You should place all of your project specific mixins in here. |
+
+######utilities.scss
+
+| Sample Usage & Comments                                          |
+| :--------------------------------------------------------------------------------------- |
+| `@include font-smoothing;`   The body class comes with font-smoothing already applied. However, font-smoothing does not carry over to input fields and buttons. |
+| `@extend %abs-center;`   Absolute center an element, this only works if there is a width and height on element. For other ways to center, read [Centering in CSS: A Complete Guide](http://css-tricks.com/centering-css-complete-guide/) |
+| `@extend %visually-hidden;`   Hide an element from the screen, but still keep it for screen readers. Very handy and recommended instead of utilizing text-indent method. |
+| `@include rgba(#000, .3);`   Gives you a cross browser alpha channel background color. Mostly used for IE8. |
+| `@include opacity(.4);`   Gives you a cross browser opacity that works in IE8 |
+| `@extend %bg-cover;`   Gives you background-size:cover support in IE8 |
+| `@extend %naked-list;`   Sometimes you need a list without any formatting. Instead of resetting it on the base level, this is a much cleaner and safer approach to use when needed. |
+| `@extend %naked-button;`   As with the list, this resets the `<button>` styles to bare bones. It's extremely handy for mobile devices as they tend to apply native UI styles. Looking at you iOS!|
+
+####layout/
+
+The [layout/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/layout) folder contains styles which are specific to the layout or skeleton structure of your application. In this case think footer, header, navigations, sidebars, and main content area.
+
+####modules/
+
+If you're not familiar with [SMACSS](http://smacss.com/), please take some time to review. With SMACSS, we aim to identify repeating visual patterns. Some of those patterns could be: paginations, tabs, banners, hero areas, or even wysiwyg styles. By coding for visual patterns, we drive away from a single page mentality.  Every module should aim to be completely independent of its context and should work within any layout container.
+
+####app/
+
+The [app/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/app) folder contains all of your application styles. These styles vary anywhere from templates to pages. In order to keep consistency going, especially in Wordpress projects, please use the following prefix method:
+
+| Prefix        | Usage                                                  |
+| :------------ | :----------------------------------------------------- |
+| page-         | pages                                                  |
+| temp-         | template specific files                                |
+| cpt-          | anything that is a custom post type                    |
+
+####settings/
+
+The [settings/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/settings) folder contains all your settings throughout the site. The most important file to take a look around would be the [options.scss](https://github.com/40Digits/gulp-starter/blob/master/_src/sass/settings/_options.scss) and make any adjustment necessary for your application.
+
+The options.scss file also houses your media query settings. In here you will be able to define additional media queries which should be necessary for your project. You are welcome to make adjustment to the breakpoints already defined, but we highly recommend against editing the small, medium, and large breakpoints.
+
+Our breakpoints are defined in a way that don't depend on devices specificity. Instead we see them scaling depending on the medium. This gives us room to define breakpoints that fit our application.
+
+Please note that we utilize mobile-first in all of our development.
+
+```css
+// Max Tablet Device Width
+$mq-tablet-landscape: em(1280px);
+
+// MQ Variables
+$mq-mini:           480px;
+$mq-small:          600px;
+$mq-medium:         768px;
+$mq-large:          960px;
+$mq-xlarge:         1220px;
+$mq-xxlarge:        1440px;
+$mq-xxxlarge:       1640px;
+
+// Media Query - min-width
+$mq-min-mini:       em($mq-mini);
+$mq-min-small:      em($mq-small);
+$mq-min-medium:     em($mq-medium);
+$mq-min-large:      em($mq-large);
+$mq-min-xlarge:     em($mq-xlarge);
+$mq-min-xxlarge:    em($mq-xxlarge);
+$mq-min-xxxlarge:   em($mq-xxxlarge);
+
+// Media Query - max-width
+$mq-max-tiny:       em($mq-mini - 1px);
+$mq-max-mini:       em($mq-small - 1px);
+$mq-max-small:      em($mq-medium - 1px);
+$mq-max-medium:     em($mq-large - 1px);
+$mq-max-large:      em($mq-xlarge - 1px);
+$mq-max-xlarge:     em($mq-xxlarge - 1px);
+$mq-max-xxlarge:    em($mq-xxxlarge - 1px);
+
+// Media Query List Map
+$mq: (
+  'mini'          : ( min-width: $mq-min-mini ),
+  'small'         : ( min-width: $mq-min-small ),
+  'medium'        : ( min-width: $mq-min-medium ),
+  'large'         : ( min-width: $mq-min-large ),
+  'xlarge'        : ( min-width: $mq-min-xlarge ),
+  'xxlarge'       : ( min-width: $mq-min-xxlarge ),
+  'xxxlarge'      : ( min-width: $mq-min-xxxlarge ),
+
+  'max-tiny'      : ( max-width: $mq-max-tiny ),
+  'max-mini'      : ( max-width: $mq-max-mini ),
+  'max-small'     : ( max-width: $mq-max-small ),
+  'max-medium'    : ( max-width: $mq-max-medium ),
+  'max-large'     : ( max-width: $mq-max-large ),
+  'max-xlarge'    : ( max-width: $mq-max-xlarge ),
+  'max-xxlarge'   : ( max-width: $mq-max-xxlarge ),
+
+  'print'         : ( print ),
+  'tab-port'      : ( screen and (min-device-width: $mq-min-medium) and (max-device-width: $mq-max-medium) and (orientation: portrait) ),
+  'tab-land'      : ( screen and (min-device-width: $mq-min-medium) and (max-device-width: $mq-tablet-landscape) and (orientation: landscape) )
+);
+```
+
+To use a media query:
+
+```scss
+@include mq(medium) {
+  // styles that get added to a medium breakpoint
+}
+@include mq(large) {
+  // styles that get added to a large breakpoint
+}
+@include mq(max-medium) {
+  // styles that get added from large breakpoint down
+}
+
+// In this example, we are starting off with a red font color and a font-size of 10px.
+// Once we hit the medium breakpoint, the font-size changes to 15px/
+// When we view this style in print mode, the color is changed to black, but note that the color is red.
+.style {
+  color: red;
+  font-size: em(10);
+  @include mq(medium) {
+    font-size: em(15);
+  }
+  @include mq(print) {
+    color: #000;
+  }
+}
+```
+
+To add a new media query breakpoint:
+
+```css
+// Inside $mq map, define any additional breakpoints after 'tab-land'.
+$mq: (
+  ...
+  'tab-land'        : ( screen and (min-device-width: $mq-min-medium) and (max-device-width: $mq-tablet-landscape) and (orientation: landscape) ),
+
+  'custom-mq'       : ( (min-width: 500px) and (max-width: 600px) )
+);
+```
+
+**Media Query - Sublime Snippet** - [Guide on adding snippets to Sublime](http://www.granneman.com/webdev/editors/sublime-text/top-features-of-sublime-text/quickly-insert-text-and-code-with-sublime-text-snippets/).
+
+```
+<snippet>
+  <content><![CDATA[
+@include mq(${1}) {
+  ${2}
+}
+]]></content>
+  <tabTrigger>mq</tabTrigger>
+</snippet>
+```
+Simply type `mq` followed by Tab, and hit tab couple more times to fill in the correct settings.
+
+####vendor/
+
+All [vendor/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/vendor) specific stylesheets should go into their own folder. The framework comes with a stripped down gravity-forms style guide for usage.
+
+***
+
+##Styleguide
+
+####General Rules
+* When possible, avoid using ID's, use classes as much as possible.
+* Don't over-qualify selectors.
+* Don't get crazy with nesting of rules.
+* Media queries belong right after pseudo-classes.
+  - Min-Width - smallest to largest
+  - Max-Width - largest to smallest
+* Use auto prefixer, check for settings in the gruntfile.js
+* Break into as many small files as it makes sense:
+  - Produces easier to maintain styles.
+  - Easier to find rules.
+* Be generous with comments and as descriptive as possible.
+
+####Properties
+* CSS rules should be comma separated and reside on new lines.
+* Order of CSS properties:
+  - Positioning
+  - Display & Box Model
+  - Color
+  - Text
+  - Transform
+  - Animations
+  - Z-index
+* Order of Sass extends and properties:
+  - @extend(s)
+  - @include(s)
+  - "regular" styles
+* Nest all pseduo-classes directly beneath base properties and values.
+* Use z-index scale found in utilities.scss
+
+####Naming Conventions
+* Classes and IDs are lowercase with words separated by a dash.
+* Variablize all colors, numbers, etc.
+  - $color-blue
+  - $color-azure
+  - $color-purple
+* Images
+  - Image file names are lowercase with words separated by a dash.
+  - Image file names are prefixed with their usage.
+    - icon-home.png
+    - bg-home.png
+    - hero-about.png
+* .js- prefixed class names for elements relying upon javascript
+* .is- prefixed class names for stateful classes
+  - .is-active
+  - .is-enabled
+
+####Style Scoping
+All of your styles should be reusing general component level styles defined below. Page level name-spaces however can be helpful for overriding generic components in very specific contexts.
+
+Page level overrides should be minimal and under a single page level class nest.
+
+Component level name-spacing:
+
+* nav
+* nav-bar
+* header-global
+* header-about
+* section-hero
+* section-welcome
+* module-wysiwyg
+* module-accordion
+
+####Comments
+Use comments to separate logical groups of styles within a document. This also allows us to convert from .scss <-> .sass without any hiccups. To get uniforminity with comments, please use the following three.
+
+* The top level of your sass file should contain the name in all uppercase
+* Inside your sass file, divide sections up with a comment header
+* And for single properties, use //
+
+```
+//=================================
+// GLOBAL STYLES
+//=================================
+
+//---------------------------------
+// Section Comment Header
+//---------------------------------
+
+// Property comments
+```
