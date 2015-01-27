@@ -11,7 +11,11 @@ Symbols are built through [gulp-iconfont](https://www.npmjs.com/package/gulp-ico
 
 ## Sample Sass
 
-All of the individual sprite assets are generated at the very top of the Sass file, followed by mixins.
+The generated sass will contain:
+* @font-face
+* %placeholder
+* @mixin symbols()
+* List of classes to use in markup
 ```scss
 //=================================
 // SYMBOLS
