@@ -70,4 +70,4 @@ Please note that you must follow the following when using sprites:
 ## Creating Sprite Assets
 * All assets must be 2x the size. So if your sprite asset is 50x50 pixels in Photoshop, you will need to make it 100x100 pixels so that correct retina assets are generated.
 * All sprite assets must be saved to `_src/sprites/` with `icon-` before the file name.
-* All sprite must be PNG files.
+* All sprite assets must be PNG files.
