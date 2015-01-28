@@ -68,12 +68,12 @@ The [helpers/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/he
 
 | File            | Usage                                                  |
 | :-------------- | :----------------------------------------------------- |
-| fonts           | When using third-party fonts, it's recommended that you utilize the font mixin. For services such as typekit, you do not need to add in a @font-face. Where as for services such as fonts.com, which have an odd font-weight association, it's recommended you utilize an @font-face for best results. See file for usage examples. |
-| js_breakpoints  | Syncs up our CSS Media Queries to work with [MQ Sync](https://github.com/40Digits/jquery-mq-sync) |
+| fonts           | Define variables and font maps to use on site. |
+| js_breakpoints  | Syncs up Media Queries to work with [MQ Sync](https://github.com/40Digits/jquery-mq-sync) |
 | media_queries   | Should not be edited as it contains the mixin necessary to make all of the media queries work. |
 | extends         | Any and all %placeholders and %extends specific to your application should go in here. |
 | utilities       | Default helper functions to speed up your dev process. |
-| /mixins/        | You should place all of your project specific mixins in here. |
+| /mixins/*       | You should place all of your project/app specific mixins in here. |
 
 ######utilities.scss
 
@@ -115,6 +115,168 @@ The options.scss file also houses your media query settings. In here you will be
 Our breakpoints are defined in a way that don't depend on devices specificity. Instead we see them scaling depending on the medium. This gives us room to define breakpoints that fit our application.
 
 Please note that we utilize mobile-first in all of our development.
+
+####vendor/
+
+All [vendor/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/vendor) specific stylesheets should go into their own folder. The framework comes with a stripped down gravity-forms style guide for usage.
+
+***
+
+##Fonts
+
+There are two files you will be working with. `/helpers/_fonts.scss` and `/helpers/_symbols.scss`.
+
+#### fonts.scss
+
+Depending on the font service utilized, some or all of the options would apply to the project. Generally speaking when using a service like fontsquirrel.com or fonts.com, you'll end up utilizing a `@font-face` font. 
+
+Right underneath the `@font-face & @import` all of your font imports should be placed.
+
+```
+//---------------------------------
+// @font-face & @import
+//---------------------------------
+
+@font-face {
+  font-family: 'Font Family Name';
+  src:url('assets/fonts/font-folder-name/font-file.eot');
+  src:url('assets/fonts/font-folder-name/font-file.eot?#iefix') format('embedded-opentype'),
+      url('assets/fonts/font-folder-name/font-file.woff') format('woff'),
+      url('assets/fonts/font-folder-name/font-file.ttf') format('truetype');
+  font-weight: 400;
+}
+```
+
+When adding custom fonts, utilize these guidelines:
+
+* Place all fonts into their own unique folder.
+* If you need to, you can change the font-family name to something more readable. 
+
+When using services such as Typekit or Google Fonts, you need not worry about font imports. However, you should define variables and or placeholders to use fonts easier.
+
+**Font Options**
+```scss
+// Variables best utilized for font services without family grouping.
+$font-regular: 'Regular Font Family Name', sans-serif;
+$font-light: 'Light Font Family Name', sans-serif;
+$font-bold: 'Bold Font Family Name', sans-serif;
+
+// Variables best utilized for font services with family grouping.
+$font-name-one: 'Font Name One', sans-serif;
+$font-font-two: 'Font Name Two', sans-serif;
+```
+
+Depending on the font service, some of the font family names will be grouped and some not. For the most part, Google Fons and Typekit will have font family grouping, Fonts.com has the option as well, but it tends to be a bit buggy. 
+
+So when using Fonts.com, you would define your font variables based off of the the style. The reason being so that Fonts.com uses an unique font family names for each font style. Instead of writing all of them out, you can assign them to a variable.
+
+If font family grouping is present, you want to use the later. Assign each font family name to a font variable. 
+
+Some examples:
+```scss
+// Without family grouping
+$proxima-black: 'Proxima N W15 Black', sans-serif;
+$proxima-bold: 'Proxima N W15 Bold', sans-serif;
+$proxima-light: 'Proxima N W15 Light', sans-serif;
+$proxima-regular: 'Proxima N W15 Reg', sans-serif;
+$proxima-semibold: 'Proxima N W15 Smbd', sans-serif;
+
+// With family grouping
+$font-nexa: 'Nexa W01', sans-serif;
+$font-helvetica: 'Helvetica Neue', sans-serif;
+```
+
+**Font List Map**
+```scss
+// Font List Map
+$fonts: (
+  fontone: (
+    regular: $font-regular,
+    light: $font-light,
+    bold: $font-bold
+  ),
+  fonttwo: (
+    regular: $font-regular,
+    light: $font-light,
+    bold: $font-bold
+  )
+);
+```
+The font list map is best used with fonts that do not have family groupings. It's an array of fonts, and we define the font name as well as their weights.
+
+A working example based off of our proxima font would look something like this;
+
+```scss
+// Font List Map
+$fonts: (
+  proxima: (
+    light: $proxima-light,
+    regular: $proxima-regular,
+    sembibold: $proxima-semibold,
+    bold: $proxima-bold,
+    black: $proxima-black,
+  ),
+  helvetica: (
+    regular: $helvetica-regular,
+    light: $helvetica-light,
+    bold: $helvetica-bold
+  )
+);
+```
+
+And to pull a font, you would use the following.
+
+```scss
+.class-one {
+  font-family: setfont(proxima)
+}
+.class-two {
+  font-family: setfont(proxima, light)
+}
+```
+
+By default if you only use the name, it will default to the regular style. If you add a second variable, it should reflect the weight that you assigned in your the font list map.
+
+**Font Mixin**
+
+An alternative to the function, you could utilize a mixin to pull in the family and any weights associated with it. 
+```scss
+// Font Mixin
+@mixin setfont($family: sans-serif, $weight: normal) {
+  // Default Font Stack
+  @if $family == "default" {
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  // Font One
+  @if $family == "font-one" {
+    font-family: $font-name-one;
+  }
+  // Font Two
+  @if $family == "font-two" {
+    font-family: $font-name-two;
+  }
+  font-weight: $weight;
+}
+```
+
+Mixin usage:
+
+```scss
+.class-one {
+  @include setfont(font-one);
+}
+.class-two {
+  @include setfont(font-two, 500);
+}
+```
+
+You should note that with family grouping, you will be using the same font family name, but instead you will be assigning a weight to associate the correct font. 
+
+***
+
+##Media Queries
+
+To adjust the current breakpoints, edit under `/settings/_options.scss`. We highly recommend you keep them as is, but no project is the same, and new breakpoints will be needed.
 
 ```scss
 // Max Tablet Device Width
@@ -185,8 +347,8 @@ To use a media query:
 }
 
 // In this example, we are starting off with a red font color and a font-size of 10px.
-// Once we hit the medium breakpoint, the font-size changes to 15px/
-// When we view this style in print mode, the color is changed to black, but note that the color is red.
+// Once we hit the medium breakpoint, the font-size changes to 15px.
+// When we view this style in print mode, the color is changed to black.
 .style {
   color: red;
   font-size: em(10);
@@ -202,11 +364,9 @@ To use a media query:
 To add a new media query breakpoint:
 
 ```css
-// Inside $mq map, define any additional breakpoints after 'tab-land'.
+// Inside $mq list map, define any additional breakpoints at the end.
 $mq: (
-  ...
-  'tab-land'        : ( screen and (min-device-width: $mq-min-medium) and (max-device-width: $mq-tablet-landscape) and (orientation: landscape) ),
-
+  // existing media queries
   'custom-mq'       : ( (min-width: 500px) and (max-width: 600px) )
 );
 ```
@@ -223,12 +383,33 @@ $mq: (
   <tabTrigger>mq</tabTrigger>
 </snippet>
 ```
-Simply type `mq` followed by Tab, and hit tab couple more times to fill in the correct settings.
+Simply type `mq` followed by Tab. This will produce the snippet necessary. Follow up with couple more Tabs to fill in the correct settings.
 
-####vendor/
+**Custom Media Query Values**
 
-All [vendor/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/vendor) specific stylesheets should go into their own folder. The framework comes with a stripped down gravity-forms style guide for usage.
+At times you just need a breakpoint value without having to add it to the list map. The reason we have a list of breakpoints is to keep our development concise and not to overuse breakpoint values. However, there are times that you will need a specific breakpoint to make an element fit. 
 
+To overcome that, you now can use pixel values inside the media query mixin.
+
+```
+.class-two {
+  color: red;
+  @include mq(650px) {
+    // your styles
+    // min-width media query
+  }
+}
+.class-one {
+  color: blue;
+  @include mq(650px, max) {
+    // your styles
+    // max-width media query
+  }
+}
+```
+By adding max to your mixin, it will produce a max-width media query. Please not that it will subtract one pixel, so from that 650px, it will be 649px and down that your styles will be produced.
+
+All of 40D development is mobile-first, which means we will practice it for custom media queries as well.
 ***
 
 ##Styleguide
