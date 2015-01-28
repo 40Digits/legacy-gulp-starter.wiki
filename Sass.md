@@ -363,7 +363,7 @@ To use a media query:
 
 To add a new media query breakpoint:
 
-```css
+```scss
 // Inside $mq list map, define any additional breakpoints at the end.
 $mq: (
   // existing media queries
@@ -391,7 +391,7 @@ At times you just need a breakpoint value without having to add it to the list m
 
 To overcome that, you now can use pixel values inside the media query mixin.
 
-```
+```scss
 .class-two {
   color: red;
   @include mq(650px) {
@@ -410,6 +410,43 @@ To overcome that, you now can use pixel values inside the media query mixin.
 By adding max to your mixin, it will produce a max-width media query. Please not that it will subtract one pixel, so from that 650px, it will be 649px and down that your styles will be produced.
 
 All of 40D development is mobile-first, which means we will practice it for custom media queries as well.
+
+***
+
+##Colors
+
+With the influx of color usage with designers, it's at times best to organize your colors by tone. In the past we've run into concerns where we would name colors by obscure names or we would have 5 different variations of light, lighter, dark ... etc.
+
+The updated format looks something like this. As with fonts, we are utilizing a list map.
+
+```scss
+// Color Map
+$colors: (
+  black: (
+    base: #888,
+    light: #222,
+    medium: #555,
+    dark: #777
+  ),
+  teal: (
+    base: #139397,
+    light: #33afb3,
+    dark: #264d4e
+  )
+);
+```
+
+To use a color:
+
+```scss
+.class-one {
+  color: setcolor(black)
+}
+.class-two {
+  color: setcolor(black, light)
+}
+```
+By default, if you only use the color name, it will default to the base color. Otherwise it will pull in the tone that you were looking for. 
 ***
 
 ##Styleguide
