@@ -68,25 +68,49 @@ The [helpers/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/he
 
 | File            | Usage                                                  |
 | :-------------- | :----------------------------------------------------- |
-| fonts           | Define variables and font maps to use on site. |
+| fonts           | Define variables and font maps to use on site. [View guide](https://github.com/40Digits/gulp-starter/wiki/Sass#fonts)|
 | js_breakpoints  | Syncs up Media Queries to work with [MQ Sync](https://github.com/40Digits/jquery-mq-sync) |
-| media_queries   | Should not be edited as it contains the mixin necessary to make all of the media queries work. |
+| media_queries   | Should not be edited as it contains the mixin necessary to make all of the media queries work. [View guide](https://github.com/40Digits/gulp-starter/wiki/Sass#media-queries)|
 | extends         | Any and all %placeholders and %extends specific to your application should go in here. |
 | utilities       | Default helper functions to speed up your dev process. |
 | /mixins/*       | You should place all of your project/app specific mixins in here. |
 
 ######utilities.scss
 
-| Sample Usage & Comments                                          |
-| :--------------------------------------------------------------------------------------- |
-| `@include font-smoothing;`   The body class comes with font-smoothing already applied. However, font-smoothing does not carry over to input fields and buttons. |
-| `@extend %abs-center;`   Absolute center an element, this only works if there is a width and height on element. For other ways to center, read [Centering in CSS: A Complete Guide](http://css-tricks.com/centering-css-complete-guide/) |
-| `@extend %visually-hidden;`   Hide an element from the screen, but still keep it for screen readers. Very handy and recommended instead of utilizing text-indent method. |
-| `@include rgba(#000, .3);`   Gives you a cross browser alpha channel background color. Mostly used for IE8. |
-| `@include opacity(.4);`   Gives you a cross browser opacity that works in IE8 |
-| `@extend %bg-cover;`   Gives you background-size:cover support in IE8 |
-| `@extend %naked-list;`   Sometimes you need a list without any formatting. Instead of resetting it on the base level, this is a much cleaner and safer approach to use when needed. |
-| `@extend %naked-button;`   As with the list, this resets the `<button>` styles to bare bones. It's extremely handy for mobile devices as they tend to apply native UI styles. Looking at you iOS!|
+Sample Usage & Comments:
+
+```
+@include font-smoothing;
+```
+The body class comes with font-smoothing already applied. However, font-smoothing does not carry over to input fields and buttons. 
+```
+@extend %abs-center;
+```
+Absolute center an element, this only works if there is a width and height on element. For other ways to center, read [Centering in CSS: A Complete Guide](http://css-tricks.com/centering-css-complete-guide/)
+```
+@extend %visually-hidden;
+```
+Hide an element from the screen, but still keep it for screen readers. Very handy and recommended instead of utilizing text-indent method.
+```
+@include rgba(#000, .3);
+```
+Gives you a cross browser alpha channel background color. Mostly used for IE8.
+```
+@include opacity(.4);
+```
+Gives you a cross browser opacity that works in IE8 
+```
+@extend %bg-cover;
+```
+Gives you background-size:cover support in IE8
+```
+@extend %naked-list;
+```
+Sometimes you need a list without any formatting. Instead of resetting it on the base level, this is a much cleaner and safer approach to use when needed.
+```
+@extend %naked-button;
+```
+As with the list, this resets the `<button>` styles to bare bones. It's extremely handy for mobile devices as they tend to apply native UI styles. Looking at you iOS!
 
 ####layout/
 
