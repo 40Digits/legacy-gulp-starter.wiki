@@ -158,6 +158,10 @@ All [vendor/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/ven
 
 There are two files you will be working with. `/helpers/_fonts.scss` and `/helpers/_symbols.scss`.
 
+For an in-depth guide on `@font-face` and fonts in general see wiki posts:
+* [How to utilize @font-face Fonts](http://wiki.40digits.net/resources/how-to-utilize-font-face-fonts/)
+* [How to create and utilize icon fonts with Fontello](http://wiki.40digits.net/resources/how-to-create-and-utilize-icon-fonts/)
+
 #### fonts.scss
 
 Depending on the font service utilized, some or all of the options would apply to the project. Generally speaking when using a service like fontsquirrel.com or fonts.com, you'll end up utilizing a `@font-face` font. 
