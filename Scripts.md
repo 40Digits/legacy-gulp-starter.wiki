@@ -41,7 +41,7 @@ bundleConfigs: [{
 * configJS - config file which pulls in exports. Needs to be placed in `_src/js/config/`.
 
 ## Best Practices
-* JS that is used only on one part of your project should to be placed under `_src/js/modules/`
+* JS that is used only on one part of your project, for example you have a slider or accordion. These should to be placed under `_src/js/modules/`
 * JS that encompasses a template or whole page should to be placed under `_src/js/views/`
 * Plugins & extensions should to be prefixed with `jquery.` and placed under `_src/js/plugins/`
 
