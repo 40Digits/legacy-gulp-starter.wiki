@@ -2,7 +2,8 @@
 
 ## Changelog
 **01/27/2015**
-* Sass Globbing is no more, all new sass files need to be add in manually through an @import. See `_all.scss` in folders where sass globbing was a thing.
+* We are using libsass for faster processing. 
+* Sass Globbing is no more, all new sass files need to be add in manually through an `@import`. See `_all.scss` in folders where sass globbing was a thing. This is due to having moved to libsass.
 * Updated [font mixins and usage](https://github.com/40Digits/gulp-starter/wiki/Sass#fonts)
 * Updated [media query mixin and usage](https://github.com/40Digits/gulp-starter/wiki/Sass#media-queries)
 * Updated [color usage and best practices](https://github.com/40Digits/gulp-starter/wiki/Sass#colors)
