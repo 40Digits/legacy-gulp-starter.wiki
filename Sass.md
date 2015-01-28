@@ -1,7 +1,7 @@
 # Sass
 
 ## Changelog
-** 01/27/2015 **
+**01/27/2015**
 * Sass Globbing is no more, all new sass files need to be add in manually through an @import. See `_all.scss` in folders where sass globbing was a thing.
 * Updated [font mixins and usage](https://github.com/40Digits/gulp-starter/wiki/Sass#fonts)
 * Updated [media query mixin and usage](https://github.com/40Digits/gulp-starter/wiki/Sass#media-queries)
