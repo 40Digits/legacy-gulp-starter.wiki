@@ -77,8 +77,6 @@ The [helpers/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/he
 
 **utilities.scss**
 
-Sample Usage & Comments:
-
 ```
 @include font-smoothing;
 ```
@@ -156,7 +154,7 @@ Depending on the font service utilized, some or all of the options would apply t
 
 Right underneath the `@font-face & @import` all of your font imports should be placed.
 
-```
+```scss
 //---------------------------------
 // @font-face & @import
 //---------------------------------
