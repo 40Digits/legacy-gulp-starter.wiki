@@ -153,6 +153,11 @@ Please note that we utilize mobile-first in all of our development.
 All [vendor/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/vendor) specific stylesheets should go into their own folder. The framework comes with a stripped down gravity-forms style guide for usage.
 
 ***
+##em vs rem vs px + function & mixin() usage
+
+For best practice on how to utilize which unit value, as well as on usage examples for `rem()` mixins and functions, see our wiki article [The One-Two on REM & EM Sizing](http://wiki.40digits.net/resources/the-one-two-on-rem-em-sizing/)
+
+***
 
 ##Fonts
 
