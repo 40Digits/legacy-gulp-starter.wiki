@@ -60,11 +60,11 @@ sass/
 
 ####base/
 
-In [base/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/base) you'll find all of your base styles: resets, typography, print, forms, etc.
+In [/base/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/base) you'll find all of your base styles: resets, typography, print, forms, etc.
 
 ####helpers/
 
-The [helpers/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/helpers) folder generally contains tools which help with formatting of your application. They either give you ways to sync with javascript, give you mixins, or utilities to [speed up dev process](https://github.com/40Digits/gulp-starter/blob/master/_src/sass/helpers/_utilities.scss). In most cases you won't be making many edits here, unless you are adding mixins and functions that are project specific. In that case, you would be making modifications and adding mixins to [/helpers/mixins/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/helpers/mixins). Please keep each mixin in its own file or group them accordingly.
+The [/helpers/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/helpers) folder generally contains tools which help with formatting of your application. They either give you ways to sync with javascript, give you mixins, or utilities to [speed up dev process](https://github.com/40Digits/gulp-starter/blob/master/_src/sass/helpers/_utilities.scss). In most cases you won't be making many edits here, unless you are adding mixins and functions that are project specific. In that case, you would be making modifications and adding mixins to [/helpers/mixins/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/helpers/mixins). Please keep each mixin in its own file or group them accordingly.
 
 | File            | Usage                                                  |
 | :-------------- | :----------------------------------------------------- |
