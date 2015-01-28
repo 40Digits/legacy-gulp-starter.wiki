@@ -75,7 +75,7 @@ The [helpers/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/he
 | utilities       | Default helper functions to speed up your dev process. |
 | /mixins/*       | You should place all of your project/app specific mixins in here. |
 
-######utilities.scss
+**utilities.scss**
 
 Sample Usage & Comments:
 
@@ -114,7 +114,7 @@ As with the list, this resets the `<button>` styles to bare bones. It's extremel
 
 ####layout/
 
-The [layout/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/layout) folder contains styles which are specific to the layout or skeleton structure of your application. In this case think footer, header, navigations, sidebars, and main content area.
+The [/layout/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/layout) folder contains styles which are specific to the layout or skeleton structure of your application. In this case think footer, header, navigations, sidebars, and main content area.
 
 ####modules/
 
@@ -122,7 +122,7 @@ If you're not familiar with [SMACSS](http://smacss.com/), please take some time 
 
 ####app/
 
-The [app/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/app) folder contains all of your application styles. These styles vary anywhere from templates to pages. In order to keep consistency going, especially in Wordpress projects, please use the following prefix method:
+The [/app/](https://github.com/40Digits/gulp-starter/tree/master/_src/sass/app) folder contains all of your application styles. These styles vary anywhere from templates to pages. In order to keep consistency going, especially in Wordpress projects, please use the following prefix method:
 
 | Prefix        | Usage                                                  |
 | :------------ | :----------------------------------------------------- |
