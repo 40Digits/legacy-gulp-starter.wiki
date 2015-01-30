@@ -2,7 +2,7 @@
 
 Sprites are built through [css-sprite](https://www.npmjs.com/package/css-sprite) and the build process generates:
 
-* 2 sprites, of which one is a retina version
+* 2 sprites, one of which is a retina version
 * a .scss or .sass file depending on the setting you chose under `_gulp/config.js`
 * mixins + variables to use in sass
 
