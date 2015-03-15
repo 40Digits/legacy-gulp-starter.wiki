@@ -27,13 +27,16 @@ sass/
 |   |– cms-wordpress        # Styles used within the Wordpress Wysiwyg editor
 |
 |– helpers/
+|   |– all                  # All of your helper files
 |   |– media-queries        # Media query mixin
 |   |– js-breakpoints       # Syncs up our CSS Media Queries to work with [MQ Sync](https://github.com/40Digits/jquery-mq-sync)
 |   |– fonts                # Contains all your @imports, @font-face, and third-party fonts
 |   |– symbols              # Contains all your custom icon font variables and mixins.
 |   |– sprites              # Contains all your sprite variables and mixins.
-|   |– extends              # Contains all your %extends and %placeholders
+|   |– extends              # Contains all your %extends and %placeholders. Also where you add your wysiwyg styles.
 |   |– utilities            # Utilities to achieve faster & easier development
+|   |- functions/
+|   |   |– units            # Function to use em() and rem()
 |   |- mixins/
 |   |   |– all              # All your mixins files need to be imported here
 |   |   |– keyframes        # Cross-browser mixin to help out with animations
@@ -56,7 +59,6 @@ sass/
 |– modules/
 |   |- all                  # Individual modules that are re-usable throughout your application need to be imported here
 |   |– browse-happy         # HTML5 BP "Browse Happy" message for outdated browsers
-|   |– wysiwyg              # Styles that apply to wysiwyg content specific areas
 |
 |– app/
 |   |- all                  # Styles that apply to templates of your application
