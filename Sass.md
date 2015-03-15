@@ -63,7 +63,8 @@ sass/
 |– app/
 |   |- all                  # Styles that apply to templates of your application
 |
-`– style                    # primary Sass file
+`– style-wysiwyg            # Extends Wysiwyg styles to the WP admin editor.
+`– style                    # Your primary stylesheet.
 ```
 
 ***
