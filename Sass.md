@@ -1,6 +1,16 @@
 # Sass
 
 ## Changelog
+**03/15/2015**
+* Added in Wysiwyg style export to Wordpress editor. 
+* Grouped files a bit better together. 
+**02/24/2015**
+* Added in EJS template support.
+**02/20/2015**
+* Added in Media Query Sync modules.
+* Updated packages
+* Reworked LiveReload -- no longer does it continue to run after a single task
+* Added in samples for symbols & sprites
 **01/27/2015**
 * We are using libsass for faster processing. 
 * Sass Globbing is no more, all new sass files need to be add in manually through an `@import`. See `_all.scss` in folders where sass globbing was a thing. This is due to having moved to libsass.
