@@ -3,10 +3,14 @@
 ## Changelog
 **03/15/2015**
 * Added in Wysiwyg style export to Wordpress editor. 
-* Grouped files a bit better together. 
+* Grouped sass files for better usability. 
 
-**02/24/2015**
+**03/11/2015**
+* Added in Sass globbing support.
+
+**02/28/2015**
 * Added in EJS template support.
+* Added in more detailed error messages for Sass.
 
 **02/20/2015**
 * Added in Media Query Sync modules.
