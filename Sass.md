@@ -9,13 +9,9 @@
 * Added in Sass globbing support.
 
 **02/28/2015**
-* Added in EJS template support.
 * Added in more detailed error messages for Sass.
 
 **02/20/2015**
-* Added in Media Query Sync modules.
-* Updated packages
-* Reworked LiveReload -- no longer does it continue to run after a single task
 * Added in samples for symbols & sprites
 
 **01/27/2015**
