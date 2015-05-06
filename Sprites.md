@@ -12,7 +12,7 @@ Sprites are built through [css-sprite](https://www.npmjs.com/package/css-sprite)
 
 All of the individual sprite assets are generated at the very top of the Sass file, followed by mixins.
 ```scss
-$icon-test: -2px -2px 15px 15px;
+$test: -2px -2px 15px 15px;
 
 @mixin sprite-width($sprite) {
   width: nth($sprite, 3);
@@ -56,16 +56,16 @@ $icon-test: -2px -2px 15px 15px;
 .class:before {
   content: '';
   @extend .sprite;
-  @include sprite($icon-name);
+  @include sprite($name);
 }
 ```
 ```scss
 .class:before {
   content: '';
   @extend .sprite;
-  @include sprite($icon-name);
+  @include sprite($name);
   @include mq(large) {
-    @include sprite($icon-other-name);
+    @include sprite($other-name);
   }
 }
 ```
@@ -78,5 +78,5 @@ Please note that you must follow the following when using sprites:
 
 ## Creating Sprite Assets
 * All assets must be 2x the size. So if your sprite asset is 50x50 pixels in Photoshop, you will need to make it 100x100 pixels so that correct retina assets are generated.
-* All sprite assets must be saved to `_src/sprites/` with `icon-` before the file name.
+* All sprite assets must be saved to `_src/sprites/`
 * All sprite assets must be PNG files.
