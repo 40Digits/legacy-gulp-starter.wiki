@@ -103,7 +103,7 @@ Please note that you must follow the following when using sprites:
 ***
 
 ## Creating SVG Assets
-* All SVG assets must be 100x100 points, or at least be consistent across the board.
+* All SVG assets must be 500x500 points, or at least be consistent across the board.
 * All SVG assets must be saved to `_src/symbols/`. The name you choose, will be the one you use throughout the app.
 * For additional reading, read on how to [convert AI to SVG](http://wiki.40digits.net/resources/how-to-create-and-utilize-icon-fonts/)
 
